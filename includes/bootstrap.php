@@ -20,3 +20,13 @@ if (session_status() === PHP_SESSION_NONE) {
     ]);
     session_start();
 }
+
+/*
+ * Site-wide dash style: every long dash (— em dash, – en dash) on the public website
+ * is shown as a short dash "-". Applied to everything sent to visitors — page text,
+ * headings, titles, package content and form messages — including text saved in the
+ * database. The admin is not affected, so stored text stays as written.
+ */
+if (!defined('ADMIN')) {
+    ob_start(fn(string $html): string => short_dashes($html));
+}

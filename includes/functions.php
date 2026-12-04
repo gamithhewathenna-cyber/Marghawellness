@@ -148,3 +148,9 @@ function text_items(?string $text, int $parts = 2): array
 {
     return array_map(fn($l) => array_pad(array_map('trim', explode('|', $l)), $parts, ''), text_lines($text));
 }
+
+/** Replace long dashes (— em dash, – en dash) with a short dash "-". */
+function short_dashes(string $text): string
+{
+    return strtr($text, ['—' => '-', '–' => '-']);
+}
