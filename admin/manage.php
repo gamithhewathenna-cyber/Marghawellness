@@ -42,6 +42,7 @@ function find_row(string $table, int $id): ?array
 if ($action === 'delete') {
     require_post_csrf();
     db()->prepare("DELETE FROM $table WHERE id = ?")->execute([$id]);
+    sitemap_save();   // keep sitemap.xml in step with the packages
     flash(ucfirst($singular) . ' deleted.');
     redirect($back);
 }
@@ -90,6 +91,7 @@ if ($action === 'save') {
                 db()->prepare("INSERT INTO $table ($cols) VALUES ($vals)")->execute($params);
                 $id = (int) db()->lastInsertId();
             }
+            sitemap_save();   // keep sitemap.xml in step with the packages
             flash(ucfirst($singular) . ' saved.');
             redirect(isset($_POST['stay']) ? $self(['action' => 'edit', 'id' => $id] + ($return ? ['return' => $return] : [])) : $back);
         } catch (PDOException $e) {

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/includes/bootstrap.php';
+sitemap_refresh_if_old();   // keeps /sitemap.xml up to date
 maintenance_gate();
 
 $page_slug        = 'home';

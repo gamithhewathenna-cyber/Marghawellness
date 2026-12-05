@@ -9,6 +9,7 @@ require_once ROOT_PATH . '/includes/functions.php';
 require_once ROOT_PATH . '/includes/content.php';
 require_once ROOT_PATH . '/includes/settings.php';
 require_once ROOT_PATH . '/config/navigation.php';
+require_once ROOT_PATH . '/includes/sitemap.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
