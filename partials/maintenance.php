@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="NGxSSz2Zlsauwkj0KwnEixHfmh37TdY2ahOBjEGOnxw">
     <meta name="robots" content="noindex">
     <title><?= e(setting('maintenance_title')) ?> — <?= e(APP_NAME) ?></title>
     <link rel="icon" href="<?= e(url('assets/images/favicon.svg')) ?>" type="image/svg+xml">
