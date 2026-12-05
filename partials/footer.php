@@ -61,9 +61,9 @@
         <div class="footer-bottom">
             <p>&copy; <?= date('Y') ?> Mārghā Wellness. All rights reserved.</p>
             <p class="footer-bottom__legal">
-                <a href="<?= e(url('terms')) ?>">Terms and Conditions</a>
+                <a href="<?= e(page_url('terms')) ?>">Terms and Conditions</a>
                 <span aria-hidden="true"></span>
-                <a href="<?= e(url('privacy')) ?>">Privacy Policy</a>
+                <a href="<?= e(page_url('privacy')) ?>">Privacy Policy</a>
             </p>
         </div>
     </div>

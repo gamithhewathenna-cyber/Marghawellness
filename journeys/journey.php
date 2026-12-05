@@ -15,7 +15,8 @@ if (!$journey) {
     http_response_code(404);
     $page_title = 'Journey not found — ' . APP_NAME;
     $body_class = 'page-inner';
-    partial('header', compact('page_title', 'body_class'));
+    $noindex    = true;
+    partial('header', compact('page_title', 'body_class', 'noindex'));
     ?>
     <section class="page-hero">
         <div class="container">

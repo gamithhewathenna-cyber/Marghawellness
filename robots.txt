@@ -1,5 +1,8 @@
 User-agent: *
+Disallow: /admin/
 Disallow: /api/
 Disallow: /config/
 Disallow: /includes/
 Disallow: /database/
+Disallow: /partials/
+Disallow: /pages/

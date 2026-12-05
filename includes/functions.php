@@ -41,11 +41,42 @@ function url(string $path = ''): string
 
 /**
  * Link to a page by slug. Pages built as their own folder (e.g. /wellness/index.php) get a
- * trailing slash so they work without any server rewrite rules.
+ * trailing slash; every other page goes through page.php, so all links work without any
+ * server rewrite rules (.htaccess).
  */
 function page_url(string $slug): string
 {
-    return is_file(ROOT_PATH . '/' . $slug . '/index.php') ? url($slug . '/') : url($slug);
+    return is_file(ROOT_PATH . '/' . $slug . '/index.php') ? url($slug . '/') : url('page.php?slug=' . rawurlencode($slug));
+}
+
+/** Full address of the website, e.g. https://example.com (no trailing slash). */
+function site_origin(): string
+{
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'
+        || (string) ($_SERVER['SERVER_PORT'] ?? '') === '443';
+    $host = (string) ($_SERVER['HTTP_HOST'] ?? 'localhost');
+    $host = preg_match('/^[a-z0-9.\-]+(:\d+)?$/i', $host) ? strtolower($host) : 'localhost';
+    return ($https ? 'https' : 'http') . '://' . $host;
+}
+
+/** Turn a site link (from url(), img() …) into a full address for Google, sitemaps and sharing. */
+function abs_url(string $link): string
+{
+    return preg_match('#^https?://#i', $link) ? $link : site_origin() . '/' . ltrim($link, '/');
+}
+
+/**
+ * The preferred address of the current page (for <link rel="canonical">): the path only,
+ * keeping just the ?p= / ?slug= parameter that picks a package or page.
+ */
+function canonical_url(): string
+{
+    $path = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
+    $path = (string) preg_replace('#/index\.php$#', '/', $path);
+    $keep = array_intersect_key($_GET, ['p' => 1, 'slug' => 1]);
+    $keep = array_filter($keep, 'is_string');
+    return abs_url($path) . ($keep ? '?' . http_build_query($keep) : '');
 }
 
 /** Asset URL with cache-busting version based on file mtime. */

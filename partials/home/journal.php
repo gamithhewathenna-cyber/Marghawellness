@@ -11,12 +11,12 @@
             <div class="journal__track" data-journal-track>
                 <?php foreach ($posts as $p): ?>
                 <article class="post-card">
-                    <a class="post-card__media" href="<?= e(url('journal')) ?>#<?= e($p['slug']) ?>" tabindex="-1">
+                    <a class="post-card__media" href="<?= e(page_url('journal')) ?>#<?= e($p['slug']) ?>" tabindex="-1">
                         <img src="<?= e(img($p['image'])) ?>" alt="" width="328" height="394" loading="lazy">
                     </a>
                     <p class="post-card__cat"><?= e($p['category']) ?></p>
-                    <h3 class="post-card__title"><a href="<?= e(url('journal')) ?>#<?= e($p['slug']) ?>"><?= e($p['title']) ?></a></h3>
-                    <p class="post-card__excerpt"><?= e($p['excerpt']) ?>......<a class="post-card__more" href="<?= e(url('journal')) ?>#<?= e($p['slug']) ?>">read more&rarr;</a></p>
+                    <h3 class="post-card__title"><a href="<?= e(page_url('journal')) ?>#<?= e($p['slug']) ?>"><?= e($p['title']) ?></a></h3>
+                    <p class="post-card__excerpt"><?= e($p['excerpt']) ?>......<a class="post-card__more" href="<?= e(page_url('journal')) ?>#<?= e($p['slug']) ?>">read more&rarr;</a></p>
                 </article>
                 <?php endforeach; ?>
             </div>

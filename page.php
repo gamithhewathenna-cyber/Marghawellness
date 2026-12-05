@@ -30,7 +30,8 @@ if (!preg_match('/^[a-z0-9-]+$/', $slug) || !isset(PAGES[$slug])) {
 }
 
 $body_class = 'page-inner';
-partial('header', compact('page_title', 'body_class'));
+$noindex    = true;   // "coming soon" and 404 pages stay out of Google until they are built
+partial('header', compact('page_title', 'body_class', 'noindex'));
 ?>
 <section class="page-hero">
     <div class="container">

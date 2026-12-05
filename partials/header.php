@@ -11,10 +11,19 @@ $body_class       = $body_class ?? '';
     <meta name="google-site-verification" content="NGxSSz2Zlsauwkj0KwnEixHfmh37TdY2ahOBjEGOnxw">
     <title><?= e($page_title) ?></title>
     <meta name="description" content="<?= e($page_description) ?>">
+    <?php if (!empty($noindex)): ?>
+    <meta name="robots" content="noindex, follow">
+    <?php else: ?>
+    <link rel="canonical" href="<?= e(canonical_url()) ?>">
+    <?php endif; ?>
     <meta name="theme-color" content="#1a2a20">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= e(APP_NAME) ?>">
     <meta property="og:title" content="<?= e($page_title) ?>">
     <meta property="og:description" content="<?= e($page_description) ?>">
-    <meta property="og:image" content="<?= e(img('hero-meditation.jpg')) ?>">
+    <meta property="og:url" content="<?= e(canonical_url()) ?>">
+    <meta property="og:image" content="<?= e(abs_url(img(!empty($preload_image) ? (string) $preload_image : 'hero-meditation.jpg'))) ?>">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="<?= e(url('assets/images/favicon.svg')) ?>" type="image/svg+xml">
     <link rel="preload" href="<?= e(url('assets/fonts/cormorant-garamond-latin-400-normal.woff2')) ?>" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<?= e(url('assets/fonts/jost-latin-300-normal.woff2')) ?>" as="font" type="font/woff2" crossorigin>
